@@ -1,5 +1,5 @@
 #include <iostream>
-//#include <fstream>
+#include <fstream>
 #include <string>
 #include <vector>
 using namespace std;
@@ -9,12 +9,28 @@ class ToDoList {
 	vector <string> tasks;
 	string filename = "tasks.txt";
 
-	void LoadFiles() {
+	void LoadTasks() {
+		ifstream file(filename);
+		string line;
+		while (getline(file, line))
+		{
+			if (!line.empty()) {
+				tasks.push_back(line);
+			}
+		}
 	}
 	void SaveTasks(){
+		ofstream file(filename);
+		for (const auto& tasks : tasks) {
+			file << tasks << endl;
+		}
+		
 	}
 
 public:
+	ToDoList() { LoadTasks(); }
+	~ToDoList() { SaveTasks(); }
+
 	void AddTask(const string task) {
 		tasks.push_back(task);
 		cout << "Task added succsessfully!" << endl;
@@ -25,7 +41,7 @@ public:
 		}
 		else
 		{
-			tasks.erase(tasks.begin() + number + 1);
+			tasks.erase(tasks.begin() + number - 1);
 			cout << "Task removed" << endl;
 		}
 	}
@@ -53,6 +69,7 @@ int main()
 	bool Stay = true;
 	while (Stay) {
 		ListOptions();
+		cin >> choice;
 		switch (choice){
 			case (1): {
 			MyTodo.ViewTasks();
@@ -61,13 +78,15 @@ int main()
 			case(2): {
 				string task;
 				cout << "Enter new Task: ";
+				cin.ignore();
 				getline(cin, task);
+
 				if (!task.empty()) {
 					MyTodo.AddTask(task);
 				}
 				else
 				{
-					cout << "Error";
+					cout << "Error" << endl;
 				}
 				break;
 			}
@@ -82,6 +101,12 @@ int main()
 			case(4): {
 				cout << "Goodbye!";
 				Stay = false;
+				break;
+			}
+
+			default:{
+				cout << "Error" << endl;
+				break;
 			}
 		}
 	}
