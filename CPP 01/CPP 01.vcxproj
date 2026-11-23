@@ -140,6 +140,10 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="CPP 01.cpp" />
+    <ClCompile Include="Todo.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Todo.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

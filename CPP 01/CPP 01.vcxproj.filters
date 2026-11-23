@@ -18,5 +18,13 @@
     <ClCompile Include="CPP 01.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Todo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Todo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
