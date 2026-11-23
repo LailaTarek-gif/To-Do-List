@@ -46,16 +46,18 @@ public:
 		}
 	}
 	void ViewTasks() {
-		cout << "Tasks: " << endl;
+		cout << endl << "----- Tasks -----" << endl;
 		for (int i = 0; i < tasks.size(); i++)
 		{
 			cout << (i + 1) << '.' << tasks[i] << endl;
 		}
+		cout << "-----End of Tasks-----" << endl;
 	}
 
 	
 };
 void ListOptions() {
+	cout << endl << "----- List -----" << endl;
 		cout << "1. View Tasks" << endl << "2. Add Task" << endl << "3. Remove Task" << endl << "4. Quit" << endl;
 		cout << "Chose an option: ";
 	}
