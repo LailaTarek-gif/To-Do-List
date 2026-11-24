@@ -139,7 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CPP 01.cpp" />
+    <ClCompile Include="ToDoMain.cpp" />
     <ClCompile Include="Todo.cpp" />
   </ItemGroup>
   <ItemGroup>
