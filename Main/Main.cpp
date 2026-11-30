@@ -7,7 +7,6 @@ using namespace std;
 
 int main()
 {
-    cout << "Hello World!\n";
 	ToDoList MyTodo;
 	int choice = 0;
 	bool Stay = true;
@@ -54,7 +53,7 @@ int main()
 			}
 
 			default:{
-				cout << "Error" << endl;
+				cout << "Error, invalid input!" << endl;
 				break;
 			}
 		}
